@@ -1,0 +1,15 @@
+{
+  "name": "calllens",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"python -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000\" \"npm run dev --workspace frontend\"",
+    "build": "npm run build --workspace frontend",
+    "test:frontend": "npm run typecheck --workspace frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
